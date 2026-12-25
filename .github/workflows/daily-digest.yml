@@ -1,0 +1,65 @@
+name: Daily Remote Jobs Digest
+
+on:
+  schedule:
+    # Runs automatically every morning at 08:00 UTC for $0
+    - cron: "0 8 * * *"
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch live feeds and build static digest
+        run: python3 scripts/fetch_and_build.py
+
+      - name: Validate generated artifacts
+        run: |
+          python3 -c '
+          import json, xml.etree.ElementTree as ET, pathlib
+          data = json.loads(pathlib.Path("data/jobs.json").read_text(encoding="utf-8"))
+          assert data["totalJobs"] > 0, "Expected at least 1 job"
+          ET.parse("feed.xml")
+          ET.parse("sitemap.xml")
+          print("Verified", data["totalJobs"], "jobs, feed.xml, and sitemap.xml")
+          '
+
+      - name: Assemble Pages artifact
+        run: |
+          mkdir -p _site/data
+          cp index.html styles.css app.js config.json favicon.svg feed.xml sitemap.xml robots.txt _site/
+          cp data/jobs.json _site/data/
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "_site"
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

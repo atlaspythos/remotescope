@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Sitemap for live GitHub Pages deployment
+Sitemap: https://atlaspythos.github.io/remotescope/sitemap.xml

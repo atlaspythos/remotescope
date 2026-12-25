@@ -1,0 +1,57 @@
+{
+  "siteName": "RemoteScope",
+  "tagline": "A daily automated digest of remote tech, design, marketing, and freelance roles from public boards.",
+  "siteUrl": "https://atlaspythos.github.io/remotescope",
+  "maxJobs": 220,
+  "feeds": {
+    "remotive": {
+      "enabled": true,
+      "name": "Remotive",
+      "url": "https://remotive.com/api/remote-jobs?limit=60",
+      "attributionUrl": "https://remotive.com/"
+    },
+    "jobicy": {
+      "enabled": true,
+      "name": "Jobicy",
+      "url": "https://jobicy.com/api/v2/remote-jobs?count=50",
+      "attributionUrl": "https://jobicy.com/"
+    },
+    "wwr": {
+      "enabled": true,
+      "name": "We Work Remotely",
+      "url": "https://weworkremotely.com/remote-jobs.rss",
+      "attributionUrl": "https://weworkremotely.com/"
+    },
+    "remoteok": {
+      "enabled": true,
+      "name": "Remote OK",
+      "url": "https://remoteok.com/api",
+      "attributionUrl": "https://remoteok.com/"
+    },
+    "arbeitnow": {
+      "enabled": true,
+      "name": "Arbeitnow",
+      "url": "https://www.arbeitnow.com/api/job-board-api",
+      "attributionUrl": "https://www.arbeitnow.com/"
+    }
+  },
+  "monetization": {
+    "newsletter": {
+      "enabled": false,
+      "heading": "Get the top 10 remote roles every Monday",
+      "description": "Free weekly summary powered by this site's RSS feed. Unsubscribe anytime.",
+      "ctaLabel": "Subscribe free",
+      "url": "https://substack.com/"
+    },
+    "sponsor": {
+      "enabled": false,
+      "label": "Featured Resource",
+      "title": "Calculate your freelance day rate in 60 seconds",
+      "description": "Factor in taxes, expenses, PTO, and non-billable hours before replying to contract roles.",
+      "ctaLabel": "Open RateBase",
+      "url": "https://your-username.github.io/ratebase/",
+      "affiliate": false
+    }
+  },
+  "customRssFeeds": []
+}
