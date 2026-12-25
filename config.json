@@ -44,12 +44,12 @@
       "url": "https://substack.com/"
     },
     "sponsor": {
-      "enabled": false,
-      "label": "Featured Resource",
+      "enabled": true,
+      "label": "Free Tool",
       "title": "Calculate your freelance day rate in 60 seconds",
       "description": "Factor in taxes, expenses, PTO, and non-billable hours before replying to contract roles.",
       "ctaLabel": "Open RateBase",
-      "url": "https://your-username.github.io/ratebase/",
+      "url": "https://atlaspythos.github.io/ratebase/",
       "affiliate": false
     }
   },
